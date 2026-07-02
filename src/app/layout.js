@@ -1,6 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Image from "next/image";
 import { NavigationBar } from './client/components/navigationBar';
 
 const geistSans = Geist({
@@ -27,13 +26,12 @@ export default function RootLayout({ children }) {
         <div className="font-sans grid items-center justify-items-center p-8 pb-20 gap-8 sm:p-20">
           <header className="flex flex-col row-start-1 w-full gap-4 text-center">
             <div className="flex flex-row justify-center">
-              <Image
+              <img
                 className="dark:invert"
                 src="/logo.svg"
                 alt="Terga logo"
                 width={150}
                 height={30}
-                priority
               />
               <div className="my-auto flex flex-col items-start">
                 <h1 className="text-4xl font-bold">Terga</h1>

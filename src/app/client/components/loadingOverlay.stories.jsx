@@ -1,4 +1,5 @@
 import { LoadingOverlay } from './loadingOverlay';
+import { expect } from 'storybook/test';
 
 /** @type { import('@storybook/nextjs-vite').Meta } */
 const meta = {
@@ -15,4 +16,12 @@ const meta = {
 
 export default meta;
 
-export const Default = {};
+export const Default = {
+  play: async ({ canvas }) => {
+    const loader = canvas.getByRole('img', { name: /loading/i });
+    await expect(loader).toBeVisible();
+    await expect(loader).toHaveAttribute('src', '/loader.gif');
+    await expect(loader).toHaveAttribute('width', '150');
+    await expect(loader).toHaveAttribute('height', '50');
+  },
+};
