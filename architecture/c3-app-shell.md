@@ -9,7 +9,7 @@ graph TB
 
     subgraph Pages ["Pages (App Router)"]
         Home["Home  /\nHosts Chemistry widget\n+ Comments widget side-by-side"]
-        ChemistryPage["Chemistry  /chemistry\n(Under Construction)"]
+        ChemistryPage["Chemistry  /chemistry\nCompound search with\nname · element · year filters"]
         AboutPage["About  /about\n(Under Construction)"]
     end
 

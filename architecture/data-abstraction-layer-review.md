@@ -2,7 +2,7 @@
 
 **Feature:** CHEM: Data Abstraction Layer & PubChem Integration  
 **Source Plan:** `local/plan-pubchem-data-layer.md`  
-**Status:** ✅ Cleared for UI wiring  
+**Status:** ✅ Complete  
 **Reviewed:** 2026-07-12
 
 ---
@@ -33,7 +33,7 @@ The repository layer is architecturally sound. Repository boundaries are clean, 
 
 ```mermaid
 graph TB
-    subgraph UI["UI Layer (not yet wired)"]
+    subgraph UI["UI Layer (Feature 2 ✅)"]
         PAGE[chemistry/page.js]
     end
 
@@ -144,10 +144,8 @@ graph LR
 
 ## Clearance
 
-The data abstraction layer is ready for UI wiring. The suggested next steps are:
+All three clearance items are complete. The data abstraction layer is wired and in production on the `/chemistry` page.
 
-1. **Feature 2 — Search & Filter UI** — wire `CachedCompoundRepository(new PubChemCompoundRepository())` into the chemistry page search component.
-2. Ensure the search UI displays a loading state, especially for `searchByYearRange` (Observation 2).
-3. Surface `RepositoryError` messages in the UI with a user-friendly error state — the `code` and `status` fields on `RepositoryError` provide enough signal for differentiated error messages.
-
-**Suggested next agent:** `@dev-react` for Feature 2 UI wiring.
+1. ✅ **Feature 2 — Search & Filter UI** — `CachedCompoundRepository(new PubChemCompoundRepository())` is instantiated in `page.js` and passed to `useCompoundSearch`.
+2. ✅ **Loading state** — `CompoundResultsList` shows a spinner while `isLoading` is true; `useCompoundSearch` sets `isLoading` eagerly on debounce initiation.
+3. ✅ **`RepositoryError` surfaced** — `CompoundResultsList.getRepositoryErrorMessage()` maps all four `RepositoryError` codes (`REPOSITORY_NETWORK_ERROR`, `REPOSITORY_API_ERROR`, `REPOSITORY_INVALID_RESPONSE`, generic fallback) to user-friendly messages.

@@ -1,5 +1,7 @@
 # C3 — Component Diagram: Chemistry Feature
 
+## Molecule Visualization
+
 ```mermaid
 graph TB
     subgraph ChemistryFeature ["Chemistry Feature (src/app/chemistry/)"]
@@ -38,4 +40,61 @@ graph TB
     style Visualization fill:#9B59B6,color:white
     style AtomRenderer fill:#9B59B6,color:white
     style BondRenderer fill:#9B59B6,color:white
+```
+
+## Compound Search
+
+```mermaid
+graph TB
+    subgraph CompoundSearch ["Compound Search (/chemistry — page.js)"]
+        ChemPage["ChemistryPage\nInstantiates repository stack\nOrchestrates search state via hook"]
+
+        subgraph Hook ["Search Hook (hooks/)"]
+            UseSearch["useCompoundSearch\nDebounce 300 ms\nname › element primary precedence\nClient-side element + year post-filter"]
+        end
+
+        subgraph Panel ["Search Filters (components/)"]
+            FiltersPanel["SearchFiltersPanel\nComposite filter panel"]
+            SearchByName["SearchByName\nText input · loading · no-match states"]
+            ElementPicker["ElementPicker\n118-element typeahead token picker"]
+            YearRange["YearRangeFilter\nFrom / To year numeric inputs"]
+        end
+
+        ResultsList["CompoundResultsList\nResult cards\nError · loading · empty · year-only states"]
+
+        CtxProvider["CompoundRepositoryProvider\nReact context — injectable repository\n(available for testing / future widgets)"]
+    end
+
+    subgraph Repos ["Repository Layer (repositories/)"]
+        CachedRepo["CachedCompoundRepository\nCache decorator · 15-min TTL · session-scoped"]
+        PubChemRepo["PubChemCompoundRepository\nMaps PubChem PUG REST → domain models"]
+        BaseRepo["CompoundRepository\nAbstract base class"]
+    end
+
+    PubChemAPI["PubChem\nPUG REST API"]
+
+    ChemPage --> UseSearch
+    ChemPage --> FiltersPanel
+    ChemPage --> ResultsList
+    FiltersPanel --> SearchByName
+    FiltersPanel --> ElementPicker
+    FiltersPanel --> YearRange
+    UseSearch --> CachedRepo
+    CachedRepo --> PubChemRepo
+    PubChemRepo --> BaseRepo
+    CachedRepo --> BaseRepo
+    PubChemRepo --> PubChemAPI
+
+    style ChemPage fill:#4A90E2,color:white
+    style UseSearch fill:#3498DB,color:white
+    style FiltersPanel fill:#3498DB,color:white
+    style SearchByName fill:#E8E8E8,color:black
+    style ElementPicker fill:#E8E8E8,color:black
+    style YearRange fill:#E8E8E8,color:black
+    style ResultsList fill:#3498DB,color:white
+    style CtxProvider fill:#E8E8E8,color:black
+    style CachedRepo fill:#9B59B6,color:white
+    style PubChemRepo fill:#9B59B6,color:white
+    style BaseRepo fill:#E8E8E8,color:black
+    style PubChemAPI fill:#F39C12,color:white
 ```
