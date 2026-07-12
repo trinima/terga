@@ -21,6 +21,13 @@
                 "reveal": "always",
                 "panel": "dedicated"
             }
+        },
+        {
+            "label": "vitest: run",
+            "type": "shell",
+            "command": "npx vitest run",
+            "group": "test",
+            "problemMatcher": []
         }
     ]
 }
