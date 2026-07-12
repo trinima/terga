@@ -1,32 +1,6 @@
 'use client';
 
-function getRepositoryErrorMessage(error) {
-    if (!error) {
-        return null;
-    }
-
-    if (error?.code === "REPOSITORY_NETWORK_ERROR") {
-        return "Network issue while searching compounds. Check your connection and try again.";
-    }
-
-    if (error?.code === "REPOSITORY_API_ERROR") {
-        if (error.status === 404) {
-            return "Compound data was not found from the provider.";
-        }
-
-        if (typeof error.status === "number" && error.status >= 500) {
-            return "Compound data service is temporarily unavailable. Please try again.";
-        }
-
-        return "Compound provider returned an unexpected response.";
-    }
-
-    if (error?.code === "REPOSITORY_INVALID_RESPONSE") {
-        return "Compound provider returned malformed data.";
-    }
-
-    return "Unable to search compounds right now.";
-}
+import { getRepositoryErrorMessage } from "../utils/repositoryErrorMessage";
 
 function CompoundResultsList({
     results,
@@ -85,4 +59,4 @@ function CompoundResultsList({
     </section>;
 }
 
-export { CompoundResultsList, getRepositoryErrorMessage };
+export { CompoundResultsList };
