@@ -1,8 +1,9 @@
 'use client';
 
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { SearchFiltersPanel } from "./components/searchFiltersPanel";
 import { CompoundResultsList } from "./components/compoundResultsList";
+import { CompoundDetailPanel } from "./components/compoundDetailPanel";
 import { useCompoundSearch } from "./hooks/useCompoundSearch";
 import { CachedCompoundRepository } from "./repositories/cachedCompoundRepository.js";
 import { PubChemCompoundRepository } from "./repositories/pubChemCompoundRepository.js";
@@ -44,10 +45,32 @@ export default function ChemistryPage() {
     const hasResults = !isLoading && !error && results.length > 0;
     const hasYearFilter = yearFrom !== "" || yearTo !== "";
     const hasOnlyYearFilter = hasNoActiveFilter && hasYearFilter;
+    const [selectedCompoundId, setSelectedCompoundId] = useState(null);
+    const [detailCompound, setDetailCompound] = useState(null);
+    const [detailIsLoading, setDetailIsLoading] = useState(false);
+    const [detailError, setDetailError] = useState(null);
 
-    const handleSelectCompound = useCallback((compoundId) => {
-        // Feature 3 will replace this stub with detail-view navigation.
-        console.info("Feature 3 detail view placeholder for compound", compoundId);
+    const handleSelectCompound = useCallback(async (compoundId) => {
+        setSelectedCompoundId(compoundId);
+        setDetailCompound(null);
+        setDetailError(null);
+        setDetailIsLoading(true);
+
+        try {
+            const compound = await compoundRepository.getById(compoundId);
+            setDetailCompound(compound);
+        } catch (err) {
+            setDetailError(err);
+        } finally {
+            setDetailIsLoading(false);
+        }
+    }, [compoundRepository]);
+
+    const handleCloseDetail = useCallback(() => {
+        setSelectedCompoundId(null);
+        setDetailCompound(null);
+        setDetailError(null);
+        setDetailIsLoading(false);
     }, []);
 
     return <div className="w-full px-4 py-6 md:px-6 lg:px-8">
@@ -69,14 +92,19 @@ export default function ChemistryPage() {
                     hasNoMatch={hasNoMatch}
                     hasResults={hasResults}
                 />
-                <CompoundResultsList
+                {selectedCompoundId ? <CompoundDetailPanel
+                    compound={detailCompound}
+                    isLoading={detailIsLoading}
+                    error={detailError}
+                    onClose={handleCloseDetail}
+                /> : <CompoundResultsList
                     results={results}
                     isLoading={isLoading}
                     error={error}
                     hasNoActiveFilter={hasNoActiveFilter}
                     hasOnlyYearFilter={hasOnlyYearFilter}
                     onSelectCompound={handleSelectCompound}
-                />
+                />}
             </div>
         </div>
     </div>;
