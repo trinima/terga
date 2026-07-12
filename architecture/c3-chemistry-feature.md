@@ -47,7 +47,7 @@ graph TB
 ```mermaid
 graph TB
     subgraph CompoundSearch ["Compound Search (/chemistry — page.js)"]
-        ChemPage["ChemistryPage\nInstantiates repository stack\nOrchestrates search state via hook"]
+        ChemPage["ChemistryPage\nSearch + detail state\nConditional panel rendering"]
 
         subgraph Hook ["Search Hook (hooks/)"]
             UseSearch["useCompoundSearch\nDebounce 300 ms\nname › element primary precedence\nClient-side element + year post-filter"]
@@ -61,6 +61,8 @@ graph TB
         end
 
         ResultsList["CompoundResultsList\nResult cards\nError · loading · empty · year-only states"]
+        DetailPanel["CompoundDetailPanel\nDetail view for selected compound\nBall-and-Stick · CPK · Lewis Dot\nEscape / close returns to results"]
+        ErrorUtil["repositoryErrorMessage\nScope-aware error text\n(search | detail)"]
 
         CtxProvider["CompoundRepositoryProvider\nReact context — injectable repository\n(available for testing / future widgets)"]
     end
@@ -75,7 +77,9 @@ graph TB
 
     ChemPage --> UseSearch
     ChemPage --> FiltersPanel
-    ChemPage --> ResultsList
+    ChemPage -->|no selection| ResultsList
+    ChemPage -->|compound selected| DetailPanel
+    ChemPage -->|getById| CachedRepo
     FiltersPanel --> SearchByName
     FiltersPanel --> ElementPicker
     FiltersPanel --> YearRange
@@ -84,6 +88,8 @@ graph TB
     PubChemRepo --> BaseRepo
     CachedRepo --> BaseRepo
     PubChemRepo --> PubChemAPI
+    ResultsList --> ErrorUtil
+    DetailPanel --> ErrorUtil
 
     style ChemPage fill:#4A90E2,color:white
     style UseSearch fill:#3498DB,color:white
@@ -92,9 +98,40 @@ graph TB
     style ElementPicker fill:#E8E8E8,color:black
     style YearRange fill:#E8E8E8,color:black
     style ResultsList fill:#3498DB,color:white
+    style DetailPanel fill:#3498DB,color:white
+    style ErrorUtil fill:#E8E8E8,color:black
     style CtxProvider fill:#E8E8E8,color:black
     style CachedRepo fill:#9B59B6,color:white
     style PubChemRepo fill:#9B59B6,color:white
     style BaseRepo fill:#E8E8E8,color:black
     style PubChemAPI fill:#F39C12,color:white
+```
+
+## Compound Detail View
+
+```mermaid
+graph TB
+    subgraph DetailView ["Compound Detail View (components/ · visualizations/)"]
+        DetailPanel["CompoundDetailPanel\nOrchestrates detail rendering\nKeyboard: Escape to close\nFocus-on-mount: close button\n3-column visualization layout"]
+
+        subgraph Visualizations ["Visualizations (visualizations/)"]
+            BAS["BallAndStickVisualization\nThree.js · sphere atoms\nbond line geometry\nauto-rotate animation"]
+            CPK["CpkVisualization\nThree.js · space-fill spheres\nCPK color + VdW radius\nauto-rotate animation"]
+            Lewis["LewisDotVisualization\nSVG · structural formula\nvalence dots · bond orders\ngraceful fallback for complex molecules"]
+            VizData["compoundVisualizationData\nbuildAtomCoordinates · buildBonds\ngetCpkStyle · centerAtoms\ncalculateFitScale · getValenceElectrons\nisSupportedLewisStructure"]
+        end
+    end
+
+    DetailPanel --> BAS
+    DetailPanel --> CPK
+    DetailPanel --> Lewis
+    BAS --> VizData
+    CPK --> VizData
+    Lewis --> VizData
+
+    style DetailPanel fill:#3498DB,color:white
+    style BAS fill:#9B59B6,color:white
+    style CPK fill:#9B59B6,color:white
+    style Lewis fill:#9B59B6,color:white
+    style VizData fill:#E8E8E8,color:black
 ```

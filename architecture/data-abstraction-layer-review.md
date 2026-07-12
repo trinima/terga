@@ -148,4 +148,4 @@ All three clearance items are complete. The data abstraction layer is wired and 
 
 1. ✅ **Feature 2 — Search & Filter UI** — `CachedCompoundRepository(new PubChemCompoundRepository())` is instantiated in `page.js` and passed to `useCompoundSearch`.
 2. ✅ **Loading state** — `CompoundResultsList` shows a spinner while `isLoading` is true; `useCompoundSearch` sets `isLoading` eagerly on debounce initiation.
-3. ✅ **`RepositoryError` surfaced** — `CompoundResultsList.getRepositoryErrorMessage()` maps all four `RepositoryError` codes (`REPOSITORY_NETWORK_ERROR`, `REPOSITORY_API_ERROR`, `REPOSITORY_INVALID_RESPONSE`, generic fallback) to user-friendly messages.
+3. ✅ **`RepositoryError` surfaced** — `getRepositoryErrorMessage` extracted to `utils/repositoryErrorMessage.js`; maps all four `RepositoryError` codes to user-friendly messages with `scope` support (`"search"` | `"detail"`) for context-specific copy.
