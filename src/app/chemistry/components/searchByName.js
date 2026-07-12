@@ -1,12 +1,28 @@
 'use client';
 
-function SearchByName({ value, onChange, onClear, isLoading = false, hasNoMatch = false, hasResults = false }) {
+function SearchByName({ value, onChange, onClear, onCommit, isLoading = false, hasNoMatch = false, hasResults = false }) {
     function handleInputChange(event) {
         onChange(event.target.value);
     }
 
     function handleClearClick() {
         onClear();
+    }
+
+    function handleInputBlur() {
+        if (typeof onCommit === "function") {
+            onCommit();
+        }
+    }
+
+    function handleInputKeyDown(event) {
+        if (event.key !== "Enter") {
+            return;
+        }
+
+        if (typeof onCommit === "function") {
+            onCommit();
+        }
     }
 
     return <div className="flex flex-col gap-2">
@@ -19,6 +35,8 @@ function SearchByName({ value, onChange, onClear, isLoading = false, hasNoMatch 
                 placeholder="Search compounds by name"
                 value={value}
                 onChange={handleInputChange}
+                onBlur={handleInputBlur}
+                onKeyDown={handleInputKeyDown}
             />
             <button
                 type="button"

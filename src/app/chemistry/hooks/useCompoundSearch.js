@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 const DEFAULT_DEBOUNCE_MS = 300;
 
@@ -84,6 +84,10 @@ function useCompoundSearch(repository, { debounceMs = DEFAULT_DEBOUNCE_MS } = {}
     const normalizedYearFrom = useMemo(() => normalizeYear(yearFrom), [yearFrom]);
     const normalizedYearTo = useMemo(() => normalizeYear(yearTo), [yearTo]);
 
+    const commitNameSearch = useCallback(() => {
+        setDebouncedName(normalizedName);
+    }, [normalizedName]);
+
     useEffect(() => {
         const timeoutId = setTimeout(() => {
             setDebouncedName(normalizedName);
@@ -104,7 +108,7 @@ function useCompoundSearch(repository, { debounceMs = DEFAULT_DEBOUNCE_MS } = {}
         }
 
         return "none";
-    }, [debouncedName, normalizedElements]);
+    }, [normalizedName, normalizedElements]);
 
     const hasNoActiveFilter = primaryMode === "none";
 
@@ -179,6 +183,7 @@ function useCompoundSearch(repository, { debounceMs = DEFAULT_DEBOUNCE_MS } = {}
         yearFrom,
         yearTo,
         setName,
+        commitNameSearch,
         setElements,
         setYearFrom,
         setYearTo,

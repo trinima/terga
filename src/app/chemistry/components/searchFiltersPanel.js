@@ -8,6 +8,7 @@ function SearchFiltersPanel({
     name,
     onNameChange,
     onNameClear,
+    onNameCommit,
     elements,
     onElementsChange,
     yearFrom,
@@ -27,6 +28,7 @@ function SearchFiltersPanel({
                 value={name}
                 onChange={onNameChange}
                 onClear={onNameClear}
+                onCommit={onNameCommit}
                 isLoading={isLoading}
                 hasNoMatch={hasNoMatch}
                 hasResults={hasResults}

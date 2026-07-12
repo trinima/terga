@@ -7,16 +7,27 @@ import { useCompoundSearch } from "./hooks/useCompoundSearch";
 import { CachedCompoundRepository } from "./repositories/cachedCompoundRepository.js";
 import { PubChemCompoundRepository } from "./repositories/pubChemCompoundRepository.js";
 
+const PUBCHEM_PROXY_BASE_URL = '/api/pubchem';
+
 export default function ChemistryPage() {
     const compoundRepository = useMemo(() => {
+        const isBrowser = typeof window !== 'undefined' && typeof window.fetch === 'function';
+        const resolvedBaseUrl = isBrowser
+            ? `${window.location.origin}${PUBCHEM_PROXY_BASE_URL}`
+            : PUBCHEM_PROXY_BASE_URL;
+
         return new CachedCompoundRepository({
-            inner: new PubChemCompoundRepository()
+            inner: new PubChemCompoundRepository({
+                fetchImpl: isBrowser ? window.fetch.bind(window) : globalThis.fetch,
+                baseUrl: resolvedBaseUrl,
+            })
         });
     }, []);
 
     const {
         name,
         setName,
+        commitNameSearch,
         elements,
         setElements,
         yearFrom,
@@ -47,6 +58,7 @@ export default function ChemistryPage() {
                     name={name}
                     onNameChange={setName}
                     onNameClear={() => setName("")}
+                    onNameCommit={commitNameSearch}
                     elements={elements}
                     onElementsChange={setElements}
                     yearFrom={yearFrom}
