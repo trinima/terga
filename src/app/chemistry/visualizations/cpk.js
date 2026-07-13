@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {
     buildAtomCoordinates,
     calculateFitScale,
@@ -72,8 +73,11 @@ function CpkVisualization({ compound }) {
         const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
         const directionalLight = new THREE.DirectionalLight(0xffffff, 0.95);
         directionalLight.position.set(4, 6, 8);
+        const pointLight = new THREE.PointLight(0xffffff, 0.45, 0);
+        pointLight.position.set(-5, 8, 5);
         scene.add(ambientLight);
         scene.add(directionalLight);
+        scene.add(pointLight);
 
         const modelGroup = new THREE.Group();
         scene.add(modelGroup);
@@ -107,9 +111,15 @@ function CpkVisualization({ compound }) {
         container.appendChild(renderer.domElement);
         resize();
 
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.08;
+        controls.minDistance = modelRadius * 1.2;
+        controls.maxDistance = modelRadius * 6;
+
         let animationFrame = 0;
         const animate = () => {
-            modelGroup.rotation.y += 0.004;
+            controls.update();
             renderer.render(scene, camera);
             animationFrame = window.requestAnimationFrame(animate);
         };
@@ -121,6 +131,7 @@ function CpkVisualization({ compound }) {
 
         return () => {
             window.cancelAnimationFrame(animationFrame);
+            controls.dispose();
             resizeObserver.disconnect();
             renderer.dispose();
             disposeSceneGraph(scene);
