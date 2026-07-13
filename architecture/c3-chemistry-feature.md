@@ -116,9 +116,13 @@ graph TB
 
         subgraph Visualizations ["Visualizations (visualizations/)"]
             BAS["BallAndStickVisualization\nThree.js · sphere atoms\nbond line geometry\nauto-rotate animation"]
-            CPK["CpkVisualization\nThree.js · space-fill spheres\nCPK color + VdW radius\nauto-rotate animation"]
+            CPK["CpkVisualization\nThree.js · space-fill spheres only\nCPK color + VdW radius\nOrbitControls rotate/zoom + point light"]
             Lewis["LewisDotVisualization\nSVG · structural formula\nvalence dots · bond orders\ngraceful fallback for complex molecules"]
             VizData["compoundVisualizationData\nbuildAtomCoordinates · buildBonds\ngetCpkStyle · centerAtoms\ncalculateFitScale · getValenceElectrons\nisSupportedLewisStructure"]
+        end
+
+        subgraph Models ["Models (models/)"]
+            CpkDataModel["cpkData\nCPK_STYLE_BY_SYMBOL · DEFAULT_CPK_STYLE\ngetCpkStyle(symbol)"]
         end
     end
 
@@ -128,10 +132,12 @@ graph TB
     BAS --> VizData
     CPK --> VizData
     Lewis --> VizData
+    VizData --> CpkDataModel
 
     style DetailPanel fill:#3498DB,color:white
     style BAS fill:#9B59B6,color:white
     style CPK fill:#9B59B6,color:white
     style Lewis fill:#9B59B6,color:white
     style VizData fill:#E8E8E8,color:black
+    style CpkDataModel fill:#E8E8E8,color:black
 ```

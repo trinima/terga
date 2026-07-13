@@ -76,7 +76,17 @@ classDiagram
         +isSupportedLewisStructure(atoms, bonds) boolean
     }
 
+    class cpkData {
+        <<model module>>
+        +CPK_STYLE_BY_SYMBOL Record~string,CpkStyle~
+        +DEFAULT_CPK_STYLE CpkStyle
+        +getCpkStyle(symbol) CpkStyle
+    }
+
     BallAndStickVisualization ..> compoundVisualizationData : uses
     CpkVisualization ..> compoundVisualizationData : uses
     LewisDotVisualization ..> compoundVisualizationData : uses
+    compoundVisualizationData ..> cpkData : re-exports getCpkStyle
 ```
+
+`CpkVisualization` renders **spheres only** (no bond cylinders/lines), sized per element van der Waals radius and colored per CPK convention, distinguishing it from `BallAndStickVisualization` which renders both `AtomRenderer`- and `BondRenderer`-equivalent atom spheres and bond geometry. Both components share the same `Compound` model input and `containerRef`-based mount/cleanup lifecycle. CPK camera interaction uses `OrbitControls` (mouse rotate/zoom with damping) rather than automatic rotation.
