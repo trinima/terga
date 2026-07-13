@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import {
     buildAtomCoordinates,
     buildBonds,
+    calculateLonePairs,
     getValenceElectrons,
     isSupportedLewisStructure,
 } from './compoundVisualizationData';
@@ -184,7 +185,7 @@ function LewisDotVisualization({ compound }) {
         const totalBondOrder = (adjacency.get(atom.atomId) ?? [])
             .reduce((sum, neighbor) => sum + neighbor.order, 0);
         const valence = getValenceElectrons(atom.symbol);
-        const lonePairs = Math.max(0, Math.floor((valence - totalBondOrder) / 2));
+        const lonePairs = calculateLonePairs(valence, totalBondOrder);
         const positions = getLonePairPositions(atom, neighbors, lonePairs);
 
         positions.forEach((pair) => {

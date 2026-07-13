@@ -167,6 +167,10 @@ function getValenceElectrons(symbol) {
     return lookup[symbol] ?? 4;
 }
 
+function calculateLonePairs(valenceElectrons, totalBondOrder) {
+    return Math.max(0, Math.floor((valenceElectrons - totalBondOrder) / 2));
+}
+
 function isSupportedLewisStructure(atoms, bonds) {
     if (!Array.isArray(atoms) || atoms.length === 0) {
         return false;
@@ -211,6 +215,7 @@ export {
     buildAtomCoordinates,
     buildBonds,
     calculateFitScale,
+    calculateLonePairs,
     centerAtoms,
     CPK_STYLE_BY_SYMBOL,
     getCpkStyle,
