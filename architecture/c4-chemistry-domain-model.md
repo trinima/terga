@@ -103,6 +103,13 @@ classDiagram
         +any details
     }
 
+    class CpkData {
+        <<constants module>>
+        +CPK_STYLE_BY_SYMBOL Record~string,CpkStyle~
+        +DEFAULT_CPK_STYLE CpkStyle
+        +getCpkStyle(symbol) CpkStyle
+    }
+
     PubChemCompoundRepository --|> CompoundRepository : extends
     CachedCompoundRepository --|> CompoundRepository : extends
     CachedCompoundRepository --> CompoundRepository : decorates inner
@@ -111,4 +118,7 @@ classDiagram
     CompoundRepository ..> Compound : returns
     PubChemCompoundRepository ..> RepositoryError : throws
     CachedCompoundRepository ..> RepositoryError : propagates
+    CpkData ..> Element : provides cpkColor / vanDerWaalsRadius lookup
 ```
+
+`CpkData` (`models/cpkData.js`) lives alongside `Compound`, `Element`, and `SearchResult` as a domain-layer constants module — independent of any rendering technology. The visualization-layer `compoundVisualizationData.js` imports and re-exports `getCpkStyle` from `CpkData` rather than defining the CPK lookup table itself, keeping element/CPK domain knowledge separate from Three.js rendering concerns.
