@@ -73,6 +73,7 @@ classDiagram
         +calculateFitScale(atoms, targetRadius) number
         +getCpkStyle(symbol) CpkStyle
         +getValenceElectrons(symbol) number
+        +calculateLonePairs(valenceElectrons, totalBondOrder) number
         +isSupportedLewisStructure(atoms, bonds) boolean
     }
 

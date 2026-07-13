@@ -118,7 +118,7 @@ graph TB
             BAS["BallAndStickVisualization\nThree.js · sphere atoms\nbond line geometry\nauto-rotate animation"]
             CPK["CpkVisualization\nThree.js · space-fill spheres only\nCPK color + VdW radius\nOrbitControls rotate/zoom + point light"]
             Lewis["LewisDotVisualization\nSVG · structural formula\nvalence dots · bond orders\ngraceful fallback for complex molecules"]
-            VizData["compoundVisualizationData\nbuildAtomCoordinates · buildBonds\ngetCpkStyle · centerAtoms\ncalculateFitScale · getValenceElectrons\nisSupportedLewisStructure"]
+            VizData["compoundVisualizationData\nbuildAtomCoordinates · buildBonds\ngetCpkStyle · centerAtoms\ncalculateFitScale · getValenceElectrons\ncalculateLonePairs · isSupportedLewisStructure"]
         end
 
         subgraph Models ["Models (models/)"]
