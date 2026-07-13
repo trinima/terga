@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Visualization } from './visualizations/spokeAndBall';
+import { MoleculeVisualization } from './visualizations/moleculeVisualization';
 import { Atom, Bond, Molecule } from './logical';
 import { AtomFactory } from './atomFactory';
 
@@ -101,23 +101,23 @@ function MoleculeVisualizations() {
         <div className="visualizations-container flex flex-wrap flex-row w-full items-center justify-center gap-8">
             <div className="molecule-visualization-container flex flex-col items-center gap-4">
                 <h2 className="text-2xl font-bold mb-4">H<sub>2</sub> - Diatomic Hydrogen</h2>
-                <Visualization id="diatomic-hydrogen" molecule={diatomicHydrogen} />
+                <MoleculeVisualization id="diatomic-hydrogen" molecule={diatomicHydrogen} />
             </div>
             <div className="molecule-visualization-container flex flex-col items-center gap-4">
                 <h2 className="text-2xl font-bold mb-4">H<sub>2</sub>O - Water</h2>
-                <Visualization id="water" molecule={water} />
+                <MoleculeVisualization id="water" molecule={water} />
             </div>
             <div className="molecule-visualization-container flex flex-col items-center gap-4">
                 <h2 className="text-2xl font-bold mb-4">O<sub>3</sub> - Ozone</h2>
-                <Visualization id="ozone" molecule={ozone} />
+                <MoleculeVisualization id="ozone" molecule={ozone} />
             </div>
             <div className="molecule-visualization-container flex flex-col items-center gap-4">
                 <h2 className="text-2xl font-bold mb-4">NH<sub>3</sub> - Ammonia</h2>
-                <Visualization id="ammonia" molecule={ammonia} />
+                <MoleculeVisualization id="ammonia" molecule={ammonia} />
             </div>
             <div className="molecule-visualization-container flex flex-col items-center gap-4">
                 <h2 className="text-2xl font-bold mb-4">CH<sub>4</sub> - Methane</h2>
-                <Visualization id="methane" molecule={methane} />
+                <MoleculeVisualization id="methane" molecule={methane} />
             </div>
         </div>
     </div>;

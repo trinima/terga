@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import SpriteText from 'three-spritetext';
 import {
@@ -11,6 +11,18 @@ import {
     getCpkStyle,
 } from './compoundVisualizationData';
 
+function disposeMaterial(material) {
+    if (!material) {
+        return;
+    }
+
+    if (material.map) {
+        material.map.dispose();
+    }
+
+    material.dispose();
+}
+
 function disposeSceneGraph(scene) {
     scene.traverse((node) => {
         if (node.geometry) {
@@ -18,9 +30,9 @@ function disposeSceneGraph(scene) {
         }
 
         if (Array.isArray(node.material)) {
-            node.material.forEach((material) => material.dispose());
+            node.material.forEach((material) => disposeMaterial(material));
         } else if (node.material) {
-            node.material.dispose();
+            disposeMaterial(node.material);
         }
     });
 }
@@ -50,6 +62,9 @@ function getObjectRadius(object3D) {
 
 function BallAndStickVisualization({ compound }) {
     const containerRef = useRef(null);
+    const sourceAtoms = useMemo(() => buildAtomCoordinates(compound), [compound]);
+    const bonds = useMemo(() => buildBonds(compound), [compound]);
+    const hasRenderableAtoms = sourceAtoms.length > 0;
 
     useEffect(() => {
         const container = containerRef.current;
@@ -57,8 +72,6 @@ function BallAndStickVisualization({ compound }) {
             return undefined;
         }
 
-        const sourceAtoms = buildAtomCoordinates(compound);
-        const bonds = buildBonds(compound);
         if (sourceAtoms.length === 0) {
             container.innerHTML = '';
             return undefined;
@@ -87,7 +100,8 @@ function BallAndStickVisualization({ compound }) {
 
         atoms.forEach((atom) => {
             const style = getCpkStyle(atom.symbol);
-            const geometry = new THREE.SphereGeometry(0.17, 24, 24);
+            const atomRadius = Math.max(0.12, style.radius * 0.095);
+            const geometry = new THREE.SphereGeometry(atomRadius, 24, 24);
             const material = new THREE.MeshStandardMaterial({
                 color: style.color,
                 roughness: 0.45,
@@ -155,9 +169,9 @@ function BallAndStickVisualization({ compound }) {
                 container.removeChild(renderer.domElement);
             }
         };
-    }, [compound]);
+    }, [bonds, sourceAtoms]);
 
-    if (!Array.isArray(compound?.coordinates) || compound.coordinates.length === 0) {
+    if (!hasRenderableAtoms) {
         return <div className="flex h-64 items-center justify-center rounded-md border border-dashed border-gray-300 bg-gray-50 text-sm text-gray-400">
             3D coordinates are unavailable for this compound.
         </div>;

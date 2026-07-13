@@ -16,7 +16,7 @@ graph TB
 
         AtomFactory["AtomFactory\nCreates named Atom instances\n(hydrogen, carbon, oxygen …)\nby atomic number lookup"]
 
-        subgraph Renderer ["Three.js Renderer (visualizations/spokeAndBall.js)"]
+        subgraph Renderer ["Three.js Renderer (visualizations/moleculeVisualization.js)"]
             Visualization["Visualization\nWebGLRenderer · PerspectiveCamera\nAnimate loop with OrbitControls-style rotation"]
             AtomRenderer["AtomRenderer\nSphere mesh sized to element\nSymbol label via three-spritetext"]
             BondRenderer["BondRenderer\nLine geometry between\nanchor and leaf positions"]

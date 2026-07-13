@@ -190,7 +190,7 @@ class MoleculeRenderer extends Drawable {
     }
 }
 
-function Visualization({ id, molecule }) {
+function MoleculeVisualization({ id, molecule }) {
     const scene = useRef();
     const camera = useRef();
     const renderer = useRef();
@@ -226,4 +226,4 @@ function Visualization({ id, molecule }) {
     </div>
 }
 
-export { Visualization };
+export { MoleculeVisualization };
